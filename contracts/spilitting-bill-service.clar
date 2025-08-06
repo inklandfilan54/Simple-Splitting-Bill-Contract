@@ -82,7 +82,7 @@
   (match (get-bill bill-id)
     bill-data
       (let ((participants (get participants bill-data)))
-        (fold check-participant-paid participants { bill-id: bill-id, all-paid: true })
+        (get all-paid (fold check-participant-paid participants { bill-id: bill-id, all-paid: true }))
       )
     false
   )
@@ -199,7 +199,7 @@
       )
 
       ;; Check if bill should be settled
-      (if (get all-paid (is-bill-fully-paid bill-id))
+      (if (is-bill-fully-paid bill-id)
         (settle-bill bill-id)
         (ok true)
       )
